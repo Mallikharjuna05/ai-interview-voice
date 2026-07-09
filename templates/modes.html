@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Choose a Mode — VoxaPrep{% endblock %}
+{% block content %}
+<h1 class="page-title">Choose Your Interview Mode</h1>
+<p class="muted">Each session includes 5 questions. You'll answer by voice or text and get an AI report at the end.</p>
+
+<div class="mode-grid">
+    <form method="POST" action="{{ url_for('start_interview') }}" class="mode-card-form">
+        <input type="hidden" name="mode" value="hr">
+        <button type="submit" class="mode-card">
+            <span class="mode-icon">🤝</span>
+            <h3>HR Interview</h3>
+            <p>Classic questions about your background, motivation, and fit.</p>
+        </button>
+    </form>
+
+    <form method="POST" action="{{ url_for('start_interview') }}" class="mode-card-form">
+        <input type="hidden" name="mode" value="behavioral">
+        <button type="submit" class="mode-card">
+            <span class="mode-icon">🧭</span>
+            <h3>Behavioral</h3>
+            <p>STAR-style questions about conflict, failure, pressure, and leadership.</p>
+        </button>
+    </form>
+
+    <form method="POST" action="{{ url_for('start_interview') }}" class="mode-card-form">
+        <input type="hidden" name="mode" value="dsa">
+        <button type="submit" class="mode-card">
+            <span class="mode-icon">🧮</span>
+            <h3>Data Structures &amp; Algorithms</h3>
+            <p>Core CS fundamentals: complexity, traversal, sorting, DP.</p>
+        </button>
+    </form>
+
+    <form method="POST" action="{{ url_for('start_interview') }}" class="mode-card-form">
+        <input type="hidden" name="mode" value="system_design">
+        <button type="submit" class="mode-card">
+            <span class="mode-icon">🏗️</span>
+            <h3>System Design</h3>
+            <p>Design scalable systems: rate limiters, chat systems, and more.</p>
+        </button>
+    </form>
+
+    <a href="{{ url_for('upload_resume') }}" class="mode-card mode-card-highlight">
+        <span class="mode-icon">📄</span>
+        <h3>Personalized (Resume-Based)</h3>
+        <p>Upload your resume — we detect your skills and tailor the questions to you.</p>
+    </a>
+</div>
+{% endblock %}

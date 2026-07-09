@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Interview Report — VoxaPrep{% endblock %}
+{% block content %}
+
+<div class="report-header">
+    <span class="tag">{{ mode_label }}</span>
+    <h1>Your Interview Report</h1>
+    <p class="muted">Completed {{ db_session.completed_at[:10] if db_session.completed_at else '' }}</p>
+</div>
+
+<div class="score-header big">
+    <div class="score-circle large" id="score-circle" style="--pct: {{ db_session.overall_score }}">
+        <span id="score-value">{{ db_session.overall_score }}</span>
+    </div>
+    <div>
+        <h2>{{ db_session.verdict }}</h2>
+        <p class="muted">Overall score across {{ responses|length }} question{{ 's' if responses|length != 1 else '' }}</p>
+    </div>
+</div>
+
+<div class="metric-grid three-col">
+    <div class="metric">
+        <h4>Communication</h4>
+        <div class="bar"><div class="bar-fill" style="width: {{ db_session.communication_score }}%"></div></div>
+        <span>{{ db_session.communication_score }}/100</span>
+    </div>
+    <div class="metric">
+        <h4>Confidence</h4>
+        <div class="bar"><div class="bar-fill amber" style="width: {{ db_session.confidence_score }}%"></div></div>
+        <span>{{ db_session.confidence_score }}/100</span>
+    </div>
+    <div class="metric">
+        <h4>Technical Quality</h4>
+        <div class="bar"><div class="bar-fill" style="width: {{ db_session.technical_score }}%"></div></div>
+        <span>{{ db_session.technical_score }}/100</span>
+    </div>
+</div>
+
+<div class="strengths-weaknesses">
+    <div class="panel sw-panel">
+        <h3>💪 Strengths</h3>
+        <ul>{% for s in strengths %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    <div class="panel sw-panel">
+        <h3>🎯 Areas to Improve</h3>
+        <ul>{% for w in weaknesses %}<li>{{ w }}</li>{% endfor %}</ul>
+    </div>
+</div>
+
+<h3 class="section-title">Question-by-Question Breakdown</h3>
+<div class="qa-list">
+    {% for r in responses %}
+    <div class="panel qa-card">
+        <div class="qa-header">
+            <h4>{{ r.question_text }}</h4>
+            <span class="score-pill">{{ r.overall_score }}</span>
+        </div>
+        <p class="answer-preview">{{ r.answer_text if r.answer_text else '(no answer given)' }}</p>
+        <div class="qa-scores">
+            <span>Communication: {{ r.communication_score }}</span>
+            <span>Confidence: {{ r.confidence_score }}</span>
+            <span>Technical: {{ r.technical_score }}</span>
+        </div>
+        {% if r.tips %}
+        <ul class="qa-tips">
+            {% for tip in r.tips %}<li>{{ tip }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<div class="btn-row center-row">
+    <a href="{{ url_for('modes') }}" class="primary-btn as-link">Practice Another Mode</a>
+    <a href="{{ url_for('history') }}" class="secondary-btn as-link">View History</a>
+</div>
+{% endblock %}

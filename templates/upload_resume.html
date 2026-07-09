@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Upload Resume — VoxaPrep{% endblock %}
+{% block content %}
+<div class="auth-panel wide">
+    <h1>Upload Your Resume</h1>
+    <p class="muted">We'll extract your skills and personalize your technical questions. Accepted formats: PDF, DOCX (max 8MB).</p>
+
+    <form method="POST" enctype="multipart/form-data" id="resume-form">
+        <label for="resume" class="dropzone" id="dropzone">
+            <span id="dropzone-text">📄 Click to choose a file, or drag it here</span>
+            <input type="file" name="resume" id="resume" accept=".pdf,.docx" required>
+        </label>
+        <button type="submit" class="primary-btn full-width" id="upload-btn">Analyze &amp; Start Interview</button>
+    </form>
+    <p class="muted center"><a href="{{ url_for('modes') }}">← Back to mode selection</a></p>
+</div>
+
+<script>
+const input = document.getElementById('resume');
+const dzText = document.getElementById('dropzone-text');
+const form = document.getElementById('resume-form');
+const btn = document.getElementById('upload-btn');
+
+input.addEventListener('change', () => {
+    if (input.files.length) {
+        dzText.textContent = '✅ ' + input.files[0].name;
+    }
+});
+
+form.addEventListener('submit', () => {
+    btn.disabled = true;
+    btn.textContent = 'Analyzing resume...';
+});
+</script>
+{% endblock %}

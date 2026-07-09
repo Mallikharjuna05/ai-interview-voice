@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}VoxaPrep — AI Interview Assistant{% endblock %}
+{% block content %}
+<section class="hero">
+    <span class="eyebrow">AI-Powered · Voice-Enabled</span>
+    <h1>Practice interviews out loud. Get AI feedback that actually helps.</h1>
+    <p class="subtitle">
+        Upload your resume for personalized questions, answer by voice or by typing,
+        and get scored on communication, confidence, and technical quality —
+        across HR, Behavioral, DSA, and System Design modes.
+    </p>
+    <div class="hero-ctas">
+        <a href="{{ url_for('register') }}" class="primary-btn">Start Practicing Free →</a>
+        <a href="{{ url_for('login') }}" class="secondary-btn as-link">I have an account</a>
+    </div>
+
+    <div class="waveform" aria-hidden="true">
+        {% for i in range(24) %}<span></span>{% endfor %}
+    </div>
+</section>
+
+<section class="feature-grid">
+    <div class="feature-card">
+        <h3>🎙️ Voice-based Interview</h3>
+        <p>Speak your answers using your browser's built-in speech recognition — or type if you prefer. Questions can be read aloud too.</p>
+    </div>
+    <div class="feature-card">
+        <h3>📄 Resume Personalization</h3>
+        <p>Upload a PDF or DOCX resume — we detect your skills and tailor technical questions to your actual background.</p>
+    </div>
+    <div class="feature-card">
+        <h3>📊 Multi-dimensional Feedback</h3>
+        <p>Every answer is scored on Communication, Confidence, and Technical Quality, with specific tips to improve.</p>
+    </div>
+    <div class="feature-card">
+        <h3>🗂️ Four Interview Modes</h3>
+        <p>HR, Behavioral, Data Structures &amp; Algorithms, and System Design — plus a personalized mode from your resume.</p>
+    </div>
+    <div class="feature-card">
+        <h3>📈 Interview History</h3>
+        <p>Every session is saved with a full report, so you can track your progress and see which areas need work.</p>
+    </div>
+    <div class="feature-card">
+        <h3>⚡ Fast, Local Scoring</h3>
+        <p>Feedback is generated instantly by a built-in NLP engine — no waiting on external AI services.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Interview in Progress — VoxaPrep{% endblock %}
+{% block content %}
+
+<div class="interview-header">
+    <span class="tag">{{ mode_label }}</span>
+    <span class="progress-tag">Question {{ question_number }} of {{ total_questions }}</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" style="width: {{ (question_number / total_questions * 100)|round }}%"></div></div>
+
+<section id="question-panel" class="panel">
+    <div class="question-row">
+        <h2 id="question-text">{{ question.question }}</h2>
+        <button id="speak-btn" class="icon-btn" title="Read question aloud">🔊</button>
+    </div>
+
+    <div class="voice-controls">
+        <button id="mic-btn" class="mic-btn">
+            <span id="mic-icon">🎙️</span>
+            <span id="mic-label">Tap to speak</span>
+        </button>
+        <div class="waveform-live" id="waveform-live" aria-hidden="true">
+            {% for i in range(16) %}<span></span>{% endfor %}
+        </div>
+        <span id="mic-status" class="muted">or type your answer below</span>
+    </div>
+
+    <textarea id="answer-box" rows="7" placeholder="Your answer will appear here as you speak, or type directly..."></textarea>
+
+    <div class="btn-row">
+        <button id="submit-btn" class="primary-btn">Submit Answer</button>
+        <button id="skip-btn" class="secondary-btn">Skip Question</button>
+    </div>
+    <p id="unsupported-note" class="muted small hidden">
+        ⚠️ Voice input isn't supported in this browser — please type your answer. (Voice works best in Chrome or Edge.)
+    </p>
+</section>
+
+<section id="feedback-panel" class="panel hidden">
+    <div class="score-header">
+        <div class="score-circle" id="score-circle"><span id="score-value">--</span></div>
+        <div>
+            <h2 id="verdict-text">--</h2>
+            <p class="muted">Score for this answer</p>
+        </div>
+    </div>
+    <div class="metric-grid">
+        <div class="metric"><h4>Communication</h4><div class="bar"><div class="bar-fill" id="bar-comm"></div></div><span id="val-comm">--</span></div>
+        <div class="metric"><h4>Confidence</h4><div class="bar"><div class="bar-fill amber" id="bar-conf"></div></div><span id="val-conf">--</span></div>
+        <div class="metric"><h4>Technical Quality</h4><div class="bar"><div class="bar-fill" id="bar-tech"></div></div><span id="val-tech">--</span></div>
+    </div>
+    <div class="tips-box">
+        <strong>Tips</strong>
+        <ul id="tips-list"></ul>
+    </div>
+    <div class="btn-row">
+        <button id="next-btn" class="primary-btn">Next Question →</button>
+    </div>
+</section>
+
+<script>
+window.INTERVIEW_DATA = {
+    sessionId: {{ session_id }},
+    questionId: "{{ question.id }}",
+    submitUrl: "{{ url_for('submit_answer') }}",
+};
+</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
